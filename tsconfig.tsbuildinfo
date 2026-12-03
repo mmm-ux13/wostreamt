@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/detailsheet.tsx","./src/components/poster.tsx","./src/components/providerlogo.tsx","./src/components/settingssheet.tsx","./src/components/sheet.tsx","./src/components/titlecard.tsx","./src/data/demo.ts","./src/lib/hooks.ts","./src/lib/tmdb.ts","./src/lib/types.ts"],"version":"5.9.3"}
