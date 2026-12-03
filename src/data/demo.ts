@@ -13,7 +13,7 @@ const P = {
   joyn: { id: 304, name: "Joyn" },
   mubi: { id: 11, name: "MUBI" },
   crunchy: { id: 283, name: "Crunchyroll" },
-  max: { id: 1899, name: "Max" },
+  max: { id: 1899, name: "HBO Max" },
   hulu: { id: 15, name: "Hulu" },
   canal: { id: 381, name: "Canal+" },
   bbc: { id: 38, name: "BBC iPlayer" },
@@ -25,7 +25,7 @@ const P = {
 const STORES = [P.itunes, P.google, P.amazonvideo];
 
 const BY_REGION: Record<string, Provider[]> = {
-  DE: [P.netflix, P.prime, P.disney, P.appletv, P.wow, P.paramount, P.rtl, P.joyn, P.mubi, P.crunchy],
+  DE: [P.netflix, P.prime, P.disney, P.max, P.crunchy, P.paramount, P.appletv, P.wow, P.rtl, P.joyn, P.mubi],
   AT: [P.netflix, P.prime, P.disney, P.appletv, P.wow, P.paramount, P.joyn, P.mubi],
   CH: [P.netflix, P.prime, P.disney, P.appletv, P.paramount, P.mubi],
   US: [P.netflix, P.prime, P.disney, P.appletv, P.max, P.hulu, P.paramount, P.mubi, P.crunchy],

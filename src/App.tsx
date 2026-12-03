@@ -1,11 +1,9 @@
-import { motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DetailSheet } from "@/components/DetailSheet";
 import { ServicesRow } from "@/components/ServicesRow";
 import { SettingsSheet } from "@/components/SettingsSheet";
 import { TitleCard } from "@/components/TitleCard";
 import { SearchInput } from "@/components/ui/search-input";
-import { ShaderBackground } from "@/components/ui/shader-background";
 import { useAsync, useDebounced, useSettings } from "@/lib/hooks";
 import { source } from "@/lib/tmdb";
 import type { Title } from "@/lib/types";
@@ -46,73 +44,41 @@ export default function App() {
     update({ providers: settings.providers.includes(id) ? settings.providers.filter((p) => p !== id) : [...settings.providers, id] });
 
   return (
-    <div className="min-h-dvh">
-      {/* Hero: 21st.dev shader background, fading into the page */}
-      <div className="relative isolate overflow-hidden">
-        <ShaderBackground className="absolute inset-0 -z-10" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-zinc-950/20 to-zinc-950" />
+    <div className="min-h-dvh px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] sm:px-10 sm:pt-10 lg:px-20 lg:pt-14">
+      <div className="mx-auto max-w-[1280px] space-y-8 sm:space-y-10">
+        {/* Header */}
+        <header className="flex items-center justify-between gap-4 sm:items-end">
+          <div className="space-y-0.5 sm:space-y-1.5">
+            <h1 className="text-[32px] font-semibold leading-tight tracking-tight sm:text-4xl">Wo läuft was?</h1>
+            <p className="text-[13px] text-muted sm:text-sm">
+              {settings.providers.length
+                ? `${settings.providers.length} ${settings.providers.length === 1 ? "Dienst" : "Dienste"} · ${regionName}`
+                : `Filme & Serien in ${regionName}`}
+            </p>
+          </div>
+          <button
+            onClick={() => setSettingsOpen(true)}
+            className="shrink-0 rounded-lg border border-line px-3.5 py-2 text-[13px] font-medium text-muted transition hover:border-neutral-500 hover:text-ink"
+          >
+            {settings.region} · Dienste
+          </button>
+        </header>
 
-        <div className="mx-auto max-w-6xl px-5 pb-10 pt-[max(1rem,env(safe-area-inset-top))] sm:px-8">
-          <header className="flex items-center justify-between py-4">
-            <a href="./" className="flex items-center gap-2.5 text-[17px] font-semibold tracking-tight">
-              <span className="grid h-8 w-8 place-items-center rounded-[10px] bg-zinc-100 text-zinc-950">
-                <svg viewBox="0 0 24 24" className="h-3 w-3 fill-current" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
-              </span>
-              wostreamt
-            </a>
-            <button
-              onClick={() => setSettingsOpen(true)}
-              className="flex items-center gap-2 rounded-full bg-black/35 px-3.5 py-2 text-[13px] ring-1 ring-white/[0.12] backdrop-blur-md transition hover:bg-black/50"
-            >
-              <span className="font-semibold text-zinc-100">{settings.region}</span>
-              <span className="text-zinc-500">·</span>
-              <span className="font-medium text-zinc-400">
-                {settings.providers.length ? `${settings.providers.length} ${settings.providers.length === 1 ? "Dienst" : "Dienste"}` : "Dienste wählen"}
-              </span>
-            </button>
-          </header>
+        <SearchInput ref={inputRef} value={query} onChange={setQuery} placeholders={SUGGESTIONS} loading={results.loading && !!q} />
 
-          <section className="pb-4 pt-24 sm:pt-32">
-            <motion.h1
-              initial={{ opacity: 0, y: 12, filter: "blur(8px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="text-[40px] font-bold leading-[1.05] tracking-[-0.03em] text-zinc-50 sm:text-6xl"
-            >
-              Wo läuft was?
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.15 }}
-              className="mt-3 max-w-md text-[15px] leading-relaxed text-zinc-400"
-            >
-              Such einen Film und sieh sofort, ob er bei deinen Diensten läuft.
-            </motion.p>
-            <SearchInput
-              ref={inputRef}
-              value={query}
-              onChange={setQuery}
-              placeholders={SUGGESTIONS}
-              loading={results.loading && !!q}
-              className="mt-8 max-w-2xl"
-            />
-          </section>
-        </div>
-      </div>
-
-      <main className="mx-auto max-w-6xl space-y-10 px-5 pb-16 sm:px-8">
         <ServicesRow region={settings.region} lang={LANG} selected={settings.providers} onToggle={toggleProvider} onEdit={() => setSettingsOpen(true)} />
 
         <section>
-          <div className="mb-5 flex items-center justify-between gap-3">
-            <h2 className="truncate text-[15px] font-semibold text-zinc-100">{q ? `Ergebnisse für „${q}“` : "Diese Woche beliebt"}</h2>
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <h2 className="truncate text-[11px] font-medium uppercase tracking-[0.08em] text-muted">
+              {q ? `Ergebnisse für „${q}“` : "Diese Woche beliebt"}
+            </h2>
             {settings.providers.length > 0 && (
               <button
                 onClick={() => update({ onlyMine: !settings.onlyMine })}
                 className={cn(
-                  "shrink-0 rounded-full px-3 py-1.5 text-xs font-medium ring-1 transition",
-                  settings.onlyMine ? "bg-zinc-100 text-zinc-950 ring-zinc-100" : "text-zinc-400 ring-white/[0.14] hover:text-zinc-100",
+                  "shrink-0 rounded-md px-3 py-1.5 text-[13px] font-medium transition",
+                  settings.onlyMine ? "bg-surface2 text-ink" : "text-muted hover:text-ink",
                 )}
               >
                 Nur meine Dienste
@@ -120,20 +86,19 @@ export default function App() {
             )}
           </div>
 
-          {results.error && <p className="text-sm text-zinc-400">Fehler: {results.error}</p>}
+          {results.error && <p className="text-sm text-muted">Fehler: {results.error}</p>}
 
           {results.loading && !results.data ? (
-            <div className="grid grid-cols-2 gap-x-3.5 gap-y-7 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-              {Array.from({ length: 8 }, (_, i) => (
-                <div key={i} className="aspect-[2/3] animate-pulse rounded-[18px] bg-zinc-900" />
+            <div className="grid grid-cols-3 gap-x-3 gap-y-6 sm:grid-cols-4 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-6">
+              {Array.from({ length: 9 }, (_, i) => (
+                <div key={i} className="aspect-[2/3] animate-pulse rounded-md bg-surface" />
               ))}
             </div>
           ) : results.data?.length ? (
-            <div className="grid grid-cols-2 gap-x-3.5 gap-y-7 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-              {results.data.map((t, i) => (
+            <div className="grid grid-cols-3 gap-x-3 gap-y-6 sm:grid-cols-4 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-6">
+              {results.data.map((t) => (
                 <TitleCard
                   key={`${t.mediaType}-${t.id}`}
-                  index={i}
                   title={t}
                   region={settings.region}
                   myProviders={settings.providers}
@@ -143,23 +108,28 @@ export default function App() {
               ))}
             </div>
           ) : (
-            !results.loading && <p className="py-16 text-center text-sm text-zinc-500">Nichts gefunden.</p>
+            !results.loading && (
+              <div className="rounded-[10px] border border-dashed border-line px-6 py-16 text-center">
+                <p className="text-ink">Nichts gefunden.</p>
+                <p className="mt-1 text-sm text-muted">Versuch einen anderen Titel.</p>
+              </div>
+            )
           )}
         </section>
-      </main>
 
-      <footer className="mx-auto flex max-w-6xl flex-col gap-3 border-t border-white/5 px-5 py-8 pb-[max(2rem,env(safe-area-inset-bottom))] text-xs text-zinc-600 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <div className="flex items-center gap-3">
-          <a href="https://www.themoviedb.org" target="_blank" rel="noreferrer" className="shrink-0 rounded-md px-1.5 py-0.5 font-bold tracking-wider text-zinc-400 ring-1 ring-white/10 transition hover:text-zinc-100">
-            TMDB
-          </a>
-          <span>This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
-        </div>
-        <span className="shrink-0">Streaming-Daten: JustWatch</span>
-      </footer>
+        <footer className="flex flex-col gap-2 border-t border-line pt-6 text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3">
+            <a href="https://www.themoviedb.org" target="_blank" rel="noreferrer" className="shrink-0 rounded border border-line px-1.5 py-0.5 font-semibold tracking-wider hover:text-ink">
+              TMDB
+            </a>
+            <span>This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
+          </div>
+          <span className="shrink-0">Streaming-Daten: JustWatch</span>
+        </footer>
+      </div>
 
       {source.mode === "demo" && (
-        <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-40 -translate-x-1/2 whitespace-nowrap rounded-full bg-zinc-900/90 px-4 py-2 text-xs text-zinc-400 ring-1 ring-white/10 backdrop-blur">
+        <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-40 -translate-x-1/2 whitespace-nowrap rounded-full border border-line bg-surface/95 px-4 py-2 text-xs text-muted backdrop-blur">
           Demo-Modus · Beispieldaten ohne API-Key
         </div>
       )}

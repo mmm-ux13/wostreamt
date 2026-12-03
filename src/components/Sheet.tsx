@@ -29,19 +29,19 @@ export function Sheet({ open, onClose, title, side = "right", overlayHeader = fa
   const panel =
     side === "right"
       ? "right-0 top-0 h-full w-full max-w-md border-l animate-[slideIn_.25s_ease-out]"
-      : "inset-x-0 bottom-0 mx-auto max-h-[92dvh] w-full max-w-2xl rounded-t-[28px] border sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 sm:rounded-[28px] animate-[fadeUp_.3s_cubic-bezier(.22,1,.36,1)]";
+      : "inset-x-0 bottom-0 mx-auto max-h-[92dvh] w-full max-w-2xl rounded-t-2xl border sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 sm:rounded-xl animate-[fadeUp_.3s_cubic-bezier(.22,1,.36,1)]";
 
   return (
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true">
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm animate-[fade_.2s_ease-out]" onClick={onClose} />
-      <div className={cn("absolute flex flex-col overflow-hidden border-white/10 bg-zinc-950 shadow-2xl", panel)}>
+      <div className={cn("absolute flex flex-col overflow-hidden border-line bg-bg shadow-2xl", panel)}>
         {overlayHeader ? (
           <>
             {side === "center" && <div className="absolute left-1/2 top-2.5 z-10 h-1 w-10 -translate-x-1/2 rounded-full bg-white/40 sm:hidden" />}
             <button
               onClick={onClose}
               aria-label="Schließen"
-              className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full bg-black/50 text-zinc-200 ring-1 ring-white/15 backdrop-blur-md transition hover:bg-black/70"
+              className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full bg-black/50 text-ink ring-1 ring-line backdrop-blur-md transition hover:bg-black/70"
             >
               <X className="h-4 w-4" />
             </button>
@@ -49,7 +49,7 @@ export function Sheet({ open, onClose, title, side = "right", overlayHeader = fa
         ) : (
           <div className="flex items-center justify-between gap-4 px-6 pb-2 pt-5">
             <div className="min-w-0 text-base font-semibold">{title}</div>
-            <button onClick={onClose} aria-label="Schließen" className="rounded-full p-2 text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-100">
+            <button onClick={onClose} aria-label="Schließen" className="rounded-full p-2 text-muted transition hover:bg-surface2 hover:text-ink">
               <X className="h-4 w-4" />
             </button>
           </div>

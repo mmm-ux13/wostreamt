@@ -1,22 +1,14 @@
-import { Film, Tv } from "lucide-react";
 import { IMG } from "@/lib/tmdb";
 import type { Title } from "@/lib/types";
 
+// Real TMDB poster, or (demo mode / no poster) the title set on a grey cover,
+// like the books without a cover in the library app
 export function Poster({ title, className = "" }: { title: Title; className?: string }) {
   if (title.posterPath)
-    return (
-      <img
-        src={`${IMG}/w342${title.posterPath}`}
-        alt={title.title}
-        loading="lazy"
-        className={`aspect-[2/3] w-full bg-zinc-900 object-cover ${className}`}
-      />
-    );
-  const Icon = title.mediaType === "tv" ? Tv : Film;
+    return <img src={`${IMG}/w342${title.posterPath}`} alt={title.title} loading="lazy" className={`aspect-[2/3] w-full object-cover ${className}`} />;
   return (
-    <div className={`relative flex aspect-[2/3] w-full flex-col justify-start gap-3 bg-gradient-to-br from-zinc-800 to-zinc-900 p-4 ${className}`}>
-      <Icon className="h-5 w-5 text-zinc-600" strokeWidth={1.5} />
-      <span className="text-balance text-lg font-semibold leading-tight text-zinc-400">{title.title}</span>
+    <div className={`aspect-[2/3] w-full p-2.5 sm:p-[18px] ${className}`}>
+      <span className="line-clamp-4 break-words text-[13px] font-semibold leading-snug text-ink sm:text-lg">{title.title}</span>
     </div>
   );
 }
